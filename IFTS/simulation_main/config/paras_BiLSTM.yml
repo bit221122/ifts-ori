@@ -1,0 +1,77 @@
+Simu_Para:
+  awg_memory_depth: 262144                                                                    # AWG存储深度（默认262144,2的整数次幂）
+  tx_sam_rate: 80                                                                             # AWG采样速率（GSam/Sec）
+  rx_sam_rate: 100                                                                            # 示波器采样速率（GSam/Sec）
+  # expriments information
+  sym_rate: 30                                                                                # 信号波特率（GHz）
+  bits_per_sym: 4                                                                             # 单符号比特数
+  nPol: 2                                                                                     # 偏振个数（固定为2）
+  sig_power_dbm : 5                                                                           # 入纤光功率（dbm）
+  channel_num : 11                                                                             # WDM通道数 
+  # control for sig, tx, rx
+  # sig
+  modulation : 1                                                                              # 调制开关（1 - 开，0 - 关）
+  demodulation : 1                                                                            # 解调开关（1 - 开，0 - 关）
+  # tx
+  pulse_shaping: 1                                                                            # 脉冲成型开关（1 - 开，0 - 关）
+  # ch
+  dac : 1                                                                                     # 通道重采样开关（1 - 开，0 - 关）
+  wss : 1                                                                                     # 波长选择开关（固定为1 - 开）
+  channel_type : 1                                                                            # 信道类型（1 - 仿真光纤信道, 后续开发其余类型信道）
+  channel_space : 50                                                                          # WDM通道间隔（GHz）
+  receiver : 1                                                                                # 接收端ICR开关（1 - 开，0 - 关）
+  adc : 1                                                                                     # 接收端示波器开关（1 - 开，0 - 关）     
+
+Sig_Para:
+  bit_load : 0
+  front_sym_num: 2048
+  # demodulation configuration
+  demod_config:
+    mode: 'llr' # 'bit', 'int', 'llr', or 'approxllr'
+    data_mode: 'numpy'
+
+Ch_Para:
+  wss_config:
+    filter_type: 'brickwall_filter'                                                           # 波分复用及解复用过程使用的滤波器类型（'brickwall_filter' , 'wss_filter')
+    args: {}                                                                                  # 滤波器配置参数
+  
+  edfa_config:
+    mode: 'only_noise_pass'                                                                   # EDFA模式（'no_noise_pass' - 仅放大信号，'naive_pass' - 放大信号同时添加ASE噪声，‘only_noise_pass' - 仅添加ASE噪声，用于BiLSTM仿真信道传输）
+    nf_db: 5                                                                                  # EDFA噪声系数（dB）,默认值5
+      
+  icr_config:
+    args:
+      add_noise: 1                                                                            # 是否添加ICR噪声（1 - 是，0 - 否）
+      n_power_dBm: -18.6751                                                                   # ICR噪声功率（dBm），参考值-20.6751,-21.6751,-21.7
+  
+  fiber_config:
+    len_config_path: './span_len.yml'              # 链路长度配置路径，load_len=1需配置此参数
+    # CD
+    D: 17                                                                                     # 色散系数（ps/(nm.km)），默认值 17 
+    S: 0                                                                                      # 色散斜率（ps/(nm^2.km)），默认值0.075  
+    pmd: 1                                                                                    # PMD效应仿真开关（1 - 开，0 - 关）
+    # Loss
+    alpha_inndB: 0.2                                                                          # 光纤链路损耗系数（dB/km），默认值0.2
+    # Kerr Nonlinearity
+    n2: 2.6e-20                                                                               # 非线性折射率系数（m^2/W）
+    Aeff: 80                                                                                  # 有效面积（μm^2）
+    # model algorithm
+    mode: 'NN'                                                                                # 光纤信道仿真模式（'SSFM' - 分布傅里叶法, 'NN' - AI信道模型） 
+    nn_model: 'BiLSTM'                                                                        # AI信道模型类型（'GAN','BiLSTM'）,信道仿真模式为'NN'时需要设置参数
+    args:
+      pmd_config:
+        dgd_manual: 0                                                                         # 是否设定一个跨段总差分群时延大小（1 - 是，0 - 否）
+        dgd_total: 0.2                                                                        # 单跨段差分群时延（ps），dgd_manual=1需设置此参数
+        psp_manual: 0                                                                         # 是否固定两个trunk之间主偏振态的旋转角度（1 - 是，0 - 否）,为1则角度为固定值pi/4
+        pmd_coeff_random: 0                                                                   # 每个trunk的pmd系数是否随机（1 - 是，0 - 否）
+        pmd_dz_random: 0                                                                      # 各trunk长度是否随机（1 - 是，0 - 否），为0时各trunk等长
+        pmd_coeff: 0.05                                                                       # 单个跨段的pmd系数（ps.km^(-1/2)），dgd_manual=0需设置此参数，默认值0.05
+        pmd_trunk_num: 80                                                                     # 单个跨段的trunk数目，默认值80
+        
+Tx_Para:
+  pulse_shaping_config:
+    type: 'rrc'
+    args:
+      upsam: 4
+      roll_off: 0.1
+  

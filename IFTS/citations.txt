@@ -1,0 +1,10 @@
+MLA format:
+Zekun Niu, Hang Yang, Lyu Li, Minghui Shi, Chuyan Zeng, Chenhao Dai, Guozhi Xu,  Haochen Zhao, and Lilin Yi. “Intelligent Fiber Transmission Simulation.” Intelligent Fiber Transmission Simulation Platform of Shanghai Jiao Tong University, LIFE, 2022, ifibertrans.sjtu.edu.cn/.
+
+BibTeX format:
+@misc{IFTSv0.1,
+    author = {Zekun Niu and Hang Yang and  Lyu Li and Minghui Shi and  Chuyan Zeng and Chenhao Dai and Guozhi Xu and Haochen Zhao and Lilin Yi},
+    title = {Intelligent Fiber Transmission Simulation},
+    howpublished = {Available at \url{http://ifibertrans.sjtu.edu.cn}},
+    year = 2022
+    }

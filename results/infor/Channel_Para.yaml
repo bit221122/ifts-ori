@@ -1,0 +1,54 @@
+ch_random: 0
+wss_config:
+  filter_type: brickwall_filter
+  args:
+    channel_num: 1
+    channel_space: 50
+    cut_idx: 0
+    sig_p: 0.0
+    fft_num: 393216
+    sam_rate: 120
+  wdm_data_mode: numpy
+  dwdm_data_mode: tensor
+  device: &id001 !!python/object/apply:torch.device
+  - cpu
+edfa_config:
+  mode: naive_pass
+  nf_db: 5
+  noise_bw: 120
+  gain: 16.0
+  f_cut: 193414.48903225808
+  data_mode: tensor
+  device: *id001
+icr_config:
+  args:
+    add_noise: 1
+    n_power_dBm: -18.6751
+    upsam: 1.5
+  data_mode: tensor
+  device: *id001
+awgn_config:
+  snr_db: 13
+fiber_config:
+  mode: NN
+  nn_model: GAN
+  pmd: 0
+  args:
+    pmd_config: null
+  wavelength: 1550
+  D: 17
+  S: 0.075
+  beta2c: -21.682619391414896
+  beta3c: 0
+  optical_carrier: 193414.48903225808
+  alpha_indB: 0.2
+  alpha_loss: 0.046051701859880986
+  n2: 2.6e-20
+  Aeff: 80
+  gamma: 1.3174420805376552
+rand_seed: 20
+channel_type: 1
+transmitter: 0
+wss: 1
+do_cdm: 0
+receiver: 1
